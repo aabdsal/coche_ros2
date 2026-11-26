@@ -1,0 +1,4 @@
+string peticion
+---
+bool respuesta
+string mensaje

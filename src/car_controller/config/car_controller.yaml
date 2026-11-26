@@ -1,0 +1,33 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz
+
+    # Publica /joint_states leyendo las state_interfaces de TODOS los joints.
+    # robot_state_publisher lo usa para calcular los TF de las ruedas y el cepillo.
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+
+ackermann_steering_controller:
+  ros__parameters:
+
+    # steering_control_library parameters
+    reference_timeout: 0.5
+    steering_joints_names: [base_mangueta_delantera_derecha_joint, base_mangueta_delantera_izquierda_joint]
+    traction_joints_names: [rueda_trasera_derecha_joint, rueda_trasera_izquierda_joint]
+    open_loop: false
+    reduce_wheel_speed_until_steering_reached: false
+    velocity_rolling_window_size: 10
+
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    enable_odom_tf: true
+    position_feedback: true
+
+    # ackermann_steering_controller parameters
+    wheelbase: 0.222
+    traction_track_width: 0.13
+    steering_track_width: 0.13
+    traction_wheels_radius: 0.03
