@@ -1,6 +1,6 @@
-## Proyecto de implementación de un coche mediante ros2
+# Proyecto de implementación de un coche mediante ros2
 
-# Se ha hecho usando las siguientes caracteristicas de ros2:
+### Se ha hecho usando las siguientes caracteristicas de ros2:
 - Publicadores, suscriptores, topics
 - Cliente/Servidors, creacion de un interface propio .src
 - Timers
