@@ -67,8 +67,10 @@ public:
         Commandos:
         w - Delante
         s - Detrás
-        a - Girar izquierda
-        d - Girar Derecha
+        a - Girar izquierda hacia delante
+        d - Girar derecha hacia delante
+        z - Girar izquierda hacia detras
+        c - Girar derecha hacia detras
         espacio - Parar
         q - salir del teleop
         )";
@@ -132,21 +134,29 @@ int main(int argc, char **argv)
             switch (c)
             {
                 case 'q':
-                break;
-                case 'w':
+                    break;
+                case 'w': // Delante
                     node->setVLineal(0.2);
                     node->setVAngular(0.0);
                     break;
-                case 'a':
+                case 'a': // Izquierda delante
+                    node->setVLineal(0.2);
+                    node->setVAngular(-0.2);
+                    break;
+                case 's': // Detras
+                    node->setVLineal(-0.2);
+                    node->setVAngular(0.0);
+                    break;
+                case 'd': // Derecha delante
+                    node->setVLineal(0.2);
+                    node->setVAngular(0.2);
+                    break;
+                case 'z': // Izquierda detras
                     node->setVLineal(-0.2);
                     node->setVAngular(0.2);
                     break;
-                case 's':
+                case 'c': // Derecha detras
                     node->setVLineal(-0.2);
-                    node->setVAngular(0.0);
-                    break;
-                case 'd':
-                    node->setVLineal(0.2);
                     node->setVAngular(-0.2);
                     break;
                 case ' ':
