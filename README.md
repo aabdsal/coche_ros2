@@ -11,7 +11,16 @@ Proyecto desarrollado para practicar los fundamentos de ROS 2, realizado como pa
 * **Modelado URDF:** Descripción física y cinemática del vehículo.
 * **Launch files y YAML:** Automatización del arranque de nodos y configuración de parámetros externos.
 
-## Pendiente (To-Do)
+### Comandos para que funcione todo
 
-- [ ] Crear un *launch file* unificado para levantar todo el sistema a la vez.
+```bash
+ros2 launch car_controller display.launch.py
 
+ros2 launch car_bringup car.launch.py
+
+ros2 run car_teleop teleop
+
+ros2 topic pub --once /emergency_stop /std_msgs/msg/Bool "{data: true}" # true o false
+
+ros2 topic pub --once /comandos_text std_msgs/msg/String "{data: "atras"}" # delante atras izquierda derecha
+```
