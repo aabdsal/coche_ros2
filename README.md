@@ -14,3 +14,4 @@ Proyecto desarrollado para practicar los fundamentos de ROS 2, realizado como pa
 ## Pendiente (To-Do)
 
 - [ ] Crear un *launch file* unificado para levantar todo el sistema a la vez.
+

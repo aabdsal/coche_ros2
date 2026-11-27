@@ -7,7 +7,6 @@ from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 from ament_index_python.packages import get_package_share_directory
-from launch.event_handlers import OnShutdown
 
 import os
 import sys
@@ -67,10 +66,6 @@ def generate_launch_description():
         executable='create',
         arguments=['-topic', 'robot_description', '-name', 'car', '-z', '0.01'],
         output='screen')
-
-    controllers_yaml = PathJoinSubstitution([
-        pkg_share, 'config', 'car_controller.yaml'
-    ])
 
     controller_spawner = Node(
         package='controller_manager',
