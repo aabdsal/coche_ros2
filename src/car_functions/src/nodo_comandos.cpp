@@ -33,13 +33,13 @@ private:
         }
         else if(comando->data == "derecha")
         {
-            msg.twist.linear.x = 0.0;
-            msg.twist.angular.z = 1.0;
+            msg.twist.linear.x = 1.0;
+            msg.twist.angular.z = -1.0;
         }
         else if(comando->data == "izquierda")
         {
-            msg.twist.linear.x = 0.0;
-            msg.twist.angular.z = -0.2;
+            msg.twist.linear.x = 1.0;
+            msg.twist.angular.z = 1.0;
         }
         else
         {
